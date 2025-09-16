@@ -1,0 +1,329 @@
+2025-09-09 08:22:38,713 - SAPIntegration - INFO - Starting document sync
+2025-09-09 08:22:43,106 - SAPIntegration - INFO - Sync completed: Successfully sent 1 documents
+2025-09-09 08:22:43,778 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.15.113:5000
+2025-09-09 08:22:43,778 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-09 08:22:45,215 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:22:45] "[33mGET / HTTP/1.1[0m" 404 -
+2025-09-09 08:22:45,817 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:22:45] "[33mGET / HTTP/1.1[0m" 404 -
+2025-09-09 08:22:47,931 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:22:47] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-09 08:27:09,133 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:27:09] "[33mGET / HTTP/1.1[0m" 404 -
+2025-09-09 08:27:35,512 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:27:35] "[33mGET /admin HTTP/1.1[0m" 404 -
+2025-09-09 08:27:40,353 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:27:40] "[33mGET / HTTP/1.1[0m" 404 -
+2025-09-09 08:27:42,613 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:27:42] "GET /token?apikey=ABC HTTP/1.1" 200 -
+2025-09-09 08:27:43,402 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:27:43] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-09 08:28:00,376 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:28:00] "GET /suppliers HTTP/1.1" 200 -
+2025-09-09 08:28:10,249 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:28:10] "[31m[1mGET /queryDocuments HTTP/1.1[0m" 405 -
+2025-09-09 08:28:18,722 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:28:18] "[31m[1mGET /importSuppliers HTTP/1.1[0m" 405 -
+2025-09-09 08:36:44,899 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:36:44] "[31m[1mGET /importSuppliers HTTP/1.1[0m" 405 -
+2025-09-09 08:41:37,118 - SAPIntegration - INFO - Starting document sync
+2025-09-09 08:41:39,232 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 08:41:39,233 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 08:41:39,233 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 08:41:39,270 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 08:41:42,303 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.15.113:5000
+2025-09-09 08:41:42,303 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-09 08:41:43,049 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 08:41:43] "POST /queryDocuments HTTP/1.1" 200 -
+2025-09-09 10:44:59,831 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:45:03,231 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:45:03,232 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:45:03,232 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:45:03,238 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:45:05,112 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.15.113:5000
+2025-09-09 10:45:05,112 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-09 10:45:54,800 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 10:45:54] "POST /queryDocuments HTTP/1.1" 200 -
+2025-09-09 10:46:03,240 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:46:03,984 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:46:03,986 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:46:03,986 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:46:03,996 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:46:15,427 - werkzeug - INFO - 127.0.0.1 - - [09/Sep/2025 10:46:15] "POST /queryDocuments HTTP/1.1" 200 -
+2025-09-09 10:47:03,998 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:47:04,751 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:47:04,752 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:47:04,752 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:47:04,756 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:48:04,764 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:48:05,464 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:48:05,464 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:48:05,464 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:48:05,467 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:49:05,472 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:49:06,180 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:49:06,180 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:49:06,180 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:49:06,185 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:50:06,187 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:50:07,077 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:50:07,078 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:50:07,080 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:50:07,090 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:51:07,102 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:51:08,085 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:51:08,086 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:51:08,087 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:51:08,096 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:52:08,106 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:52:08,993 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:52:08,994 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:52:09,001 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:52:09,032 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:53:09,041 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:53:09,786 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:53:09,787 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:53:09,787 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:53:09,791 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:54:09,794 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:54:10,536 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:54:10,539 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:54:10,550 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:54:10,586 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:55:10,595 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:55:11,815 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:55:11,815 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:55:11,815 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:55:11,833 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:56:11,842 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:56:12,650 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:56:12,685 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:56:12,685 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:56:12,688 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:57:12,793 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:57:13,562 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:57:13,562 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:57:13,563 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:57:13,567 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:58:13,473 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:58:14,446 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:58:14,447 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:58:14,447 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:58:14,451 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 10:59:14,459 - SAPIntegration - INFO - Starting document sync
+2025-09-09 10:59:15,226 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 10:59:15,226 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 10:59:15,226 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 10:59:15,231 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 11:00:15,243 - SAPIntegration - INFO - Starting document sync
+2025-09-09 11:00:17,027 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 11:00:17,028 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 11:00:17,028 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 11:00:17,032 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 11:01:17,040 - SAPIntegration - INFO - Starting document sync
+2025-09-09 11:01:17,753 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 11:01:17,754 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 11:01:17,754 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 11:01:17,760 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 11:02:17,765 - SAPIntegration - INFO - Starting document sync
+2025-09-09 11:02:18,670 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 11:02:18,671 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 11:02:18,671 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 11:02:18,674 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 11:03:18,678 - SAPIntegration - INFO - Starting document sync
+2025-09-09 11:03:19,391 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 11:03:19,392 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 11:03:19,393 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 11:03:19,397 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 11:04:19,409 - SAPIntegration - INFO - Starting document sync
+2025-09-09 11:04:20,164 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 11:04:20,165 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 11:04:20,165 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 11:04:20,171 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 11:05:20,172 - SAPIntegration - INFO - Starting document sync
+2025-09-09 11:05:21,123 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 11:05:21,123 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 11:05:21,124 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 11:05:21,127 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-09 11:06:21,136 - SAPIntegration - INFO - Starting document sync
+2025-09-09 11:06:21,942 - SAPIntegration - INFO - Would send 2 documents to https://quepagar.com/api/v1/document
+2025-09-09 11:06:21,943 - SAPIntegration - INFO - Document: INV-1000 - Sample Supplier 1 - $1180.0
+2025-09-09 11:06:21,943 - SAPIntegration - INFO - Document: INV-1001 - Sample Supplier 2 - $1770.0
+2025-09-09 11:06:21,947 - SAPIntegration - INFO - Sync completed: Successfully sent 2 documents (simulated)
+2025-09-10 11:19:25,075 - SAPIntegration - INFO - SAP integration running in mock mode (non-Windows platform or pywin32 not available)
+2025-09-10 11:19:25,095 - SAPIntegration - INFO - Starting document sync
+2025-09-10 11:19:30,648 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.15.113:5000
+2025-09-10 11:19:30,649 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-10 11:19:30,845 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:19:30] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-09-10 11:19:30,950 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:19:30] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-09-10 11:19:31,227 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:19:31] "[36mGET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1[0m" 304 -
+2025-09-10 11:19:31,237 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:19:31] "[36mGET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1[0m" 304 -
+2025-09-10 11:19:32,092 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:19:32] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=4Z22gcb46drMQp2Z36QQ HTTP/1.1" 200 -
+2025-09-10 11:19:32,293 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:19:32] "[36mGET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1[0m" 304 -
+2025-09-10 11:19:32,863 - SAPIntegration - INFO - Sync completed: Successfully sent 3 documents
+2025-09-10 11:24:32,874 - SAPIntegration - INFO - Starting document sync
+2025-09-10 11:25:08,350 - SAPIntegration - ERROR - Error getting API token: HTTPSConnectionPool(host='quepagar.com', port=443): Read timed out. (read timeout=30)
+2025-09-10 11:25:08,351 - SAPIntegration - ERROR - Sync failed: Failed to get authentication token
+2025-09-10 11:26:12,488 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:26:12] "[35m[1mGET / HTTP/1.1[0m" 500 -
+2025-09-10 11:26:12,653 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:26:12] "GET /?__debugger__=yes&cmd=resource&f=style.css HTTP/1.1" 200 -
+2025-09-10 11:26:12,682 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:26:12] "GET /?__debugger__=yes&cmd=resource&f=debugger.js HTTP/1.1" 200 -
+2025-09-10 11:26:13,193 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:26:13] "GET /?__debugger__=yes&cmd=resource&f=console.png&s=4Z22gcb46drMQp2Z36QQ HTTP/1.1" 200 -
+2025-09-10 11:26:14,268 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:26:14] "GET /?__debugger__=yes&cmd=resource&f=console.png HTTP/1.1" 200 -
+2025-09-10 11:27:07,741 - SAPIntegration - INFO - SAP integration running in mock mode (non-Windows platform or pywin32 not available)
+2025-09-10 11:27:07,753 - SAPIntegration - INFO - Starting document sync
+2025-09-10 11:27:10,083 - SAPIntegration - INFO - Sync completed: Successfully sent 3 documents
+2025-09-10 11:27:12,896 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.15.113:5000
+2025-09-10 11:27:12,897 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-10 11:27:13,425 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:27:13] "GET / HTTP/1.1" 200 -
+2025-09-10 11:27:16,576 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:27:16] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:27:16,580 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:27:16] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:27:17,947 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:27:17] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-10 11:27:46,568 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:27:46] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:27:46,937 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:27:46] "POST /api/settings/sync-interval HTTP/1.1" 200 -
+2025-09-10 11:27:46,964 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:27:46] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:27:48,714 - SAPIntegration - INFO - Starting document sync
+2025-09-10 11:27:55,427 - SAPIntegration - INFO - Sync completed: Successfully sent 3 documents
+2025-09-10 11:27:55,428 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:27:55] "POST /api/manual-sync HTTP/1.1" 200 -
+2025-09-10 11:27:58,437 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:27:58] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:28:17,044 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:28:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:28:46,565 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:28:46] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:29:05,872 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:29:05] "GET / HTTP/1.1" 200 -
+2025-09-10 11:29:06,132 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:29:06] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:29:06,133 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:29:06] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:32:10,086 - SAPIntegration - INFO - Starting document sync
+2025-09-10 11:32:12,007 - SAPIntegration - INFO - Sync completed: Successfully sent 3 documents
+2025-09-10 11:37:12,017 - SAPIntegration - INFO - Starting document sync
+2025-09-10 11:37:14,055 - SAPIntegration - INFO - Sync completed: Successfully sent 3 documents
+2025-09-10 11:41:48,654 - SAPIntegration - INFO - SAP integration running in mock mode (non-Windows platform or pywin32 not available)
+2025-09-10 11:41:48,686 - SAPIntegration - INFO - Starting document sync
+2025-09-10 11:41:49,047 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://192.168.0.170:5000
+2025-09-10 11:41:49,048 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-10 11:41:50,759 - SAPIntegration - INFO - Sync completed: Successfully sent 3 documents
+2025-09-10 11:41:52,314 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:41:52] "GET / HTTP/1.1" 200 -
+2025-09-10 11:41:54,178 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:41:54] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:41:54,193 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:41:54] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:42:19,830 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:42:19] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:42:25,209 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:42:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:42:35,031 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:42:35] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2025-09-10 11:42:56,181 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:42:56] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:43:25,212 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:43:25] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:43:55,209 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:43:55] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:44:28,069 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:44:28] "GET / HTTP/1.1" 200 -
+2025-09-10 11:44:29,210 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:44:29] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:44:29,215 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:44:29] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:44:44,519 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:44:44] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:45:00,816 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:45:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:45:12,157 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:45:12] "POST /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:45:12,204 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:45:12] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:45:12,227 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:45:12] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:45:21,456 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:45:21] "DELETE /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:45:21,488 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:45:21] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:45:21,508 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:45:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:45:30,812 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:45:30] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:46:00,813 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:46:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:46:30,951 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:46:30] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:46:50,895 - SAPIntegration - INFO - Starting document sync
+2025-09-10 11:46:53,391 - SAPIntegration - INFO - Sync completed: Successfully sent 3 documents
+2025-09-10 11:47:01,246 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:47:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:47:31,253 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:47:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:48:04,868 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:04] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:48:24,448 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:24] "GET /api/status?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:48:32,760 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:32] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:48:52,191 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:52] "POST /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:48:52,225 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:52] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:48:52,245 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:52] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:48:54,759 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:54] "GET /api/status?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:48:56,814 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:56] "GET /api/status?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:48:57,012 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:57] "GET /api/status?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:48:59,738 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:48:59] "GET / HTTP/1.1" 200 -
+2025-09-10 11:49:00,294 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:49:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:49:00,296 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:49:00] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:49:03,715 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:49:03] "GET /api/status?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:49:04,507 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:49:04] "GET /api/status?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:49:04,811 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:49:04] "GET /api/status?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:49:05,129 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:49:05] "GET /api/status?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:49:30,272 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:49:30] "[33mDELETE /api/suppliers HTTP/1.1[0m" 404 -
+2025-09-10 11:49:30,533 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:49:30] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:50:03,808 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:03] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:50:22,342 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:22] "POST /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:50:22,392 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:22] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:50:22,410 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:22] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:50:26,233 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:26] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:50:28,317 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:28] "GET / HTTP/1.1" 200 -
+2025-09-10 11:50:28,935 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:28] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:50:28,952 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:28] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-10 11:50:34,847 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:34] "GET /api/status?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:50:59,140 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:59] "GET /api/sampleFile?apikey=ABC HTTP/1.1" 200 -
+2025-09-10 11:50:59,465 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:50:59] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:51:11,777 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:51:11] "[31m[1mPOST /api/importSuppliers HTTP/1.1[0m" 400 -
+2025-09-10 11:51:31,660 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:51:31] "GET /api/status HTTP/1.1" 200 -
+2025-09-10 11:51:53,397 - SAPIntegration - INFO - Starting document sync
+2025-09-10 11:51:55,901 - SAPIntegration - INFO - Sync completed: Successfully sent 5 documents
+2025-09-10 11:52:04,246 - werkzeug - INFO - 127.0.0.1 - - [10/Sep/2025 11:52:04] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 02:56:34,882 - SAPIntegration - INFO - SAP integration running in mock mode (non-Windows platform or pywin32 not available)
+2025-09-15 02:56:34,920 - SAPIntegration - INFO - Starting document sync
+2025-09-15 02:56:40,003 - SAPIntegration - INFO - Sync completed: Successfully sent 6 documents
+2025-09-15 02:56:40,409 - werkzeug - INFO - [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5000
+ * Running on http://10.140.173.113:5000
+2025-09-15 02:56:40,410 - werkzeug - INFO - [33mPress CTRL+C to quit[0m
+2025-09-15 02:56:42,919 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:56:42] "GET / HTTP/1.1" 200 -
+2025-09-15 02:56:43,854 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:56:43] "GET /api/suppliers HTTP/1.1" 200 -
+2025-09-15 02:56:43,859 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:56:43] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 02:56:49,422 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:56:49] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2025-09-15 02:57:16,007 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:57:16] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 02:57:21,227 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:57:21] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 02:57:46,169 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:57:46] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 02:58:16,312 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:58:16] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 02:58:46,352 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:58:46] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 02:59:16,461 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:59:16] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 02:59:46,300 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 02:59:46] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:00:26,190 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:00:26] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:00:46,356 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:00:46] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:01:16,501 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:01:16] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:01:39,961 - SAPIntegration - INFO - Starting document sync
+2025-09-15 03:01:42,361 - SAPIntegration - INFO - Sync completed: Successfully sent 6 documents
+2025-09-15 03:01:46,215 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:01:46] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:02:17,304 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:02:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:03:00,704 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:03:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:04:00,659 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:04:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:05:00,425 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:05:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:06:00,409 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:06:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:06:42,378 - SAPIntegration - INFO - Starting document sync
+2025-09-15 03:06:45,041 - SAPIntegration - INFO - Sync completed: Successfully sent 6 documents
+2025-09-15 03:07:02,362 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:07:02] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:08:00,971 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:08:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:09:00,597 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:09:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:10:00,456 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:10:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:10:17,533 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:10:17] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:10:46,307 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:10:46] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:11:16,753 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:11:16] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:11:45,050 - SAPIntegration - INFO - Starting document sync
+2025-09-15 03:11:48,028 - SAPIntegration - INFO - Sync completed: Successfully sent 6 documents
+2025-09-15 03:12:00,361 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:12:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:13:01,779 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:13:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:14:00,343 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:14:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:15:01,303 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:15:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:16:00,328 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:16:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:16:48,029 - SAPIntegration - INFO - Starting document sync
+2025-09-15 03:16:50,377 - SAPIntegration - INFO - Sync completed: Successfully sent 6 documents
+2025-09-15 03:17:00,381 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:17:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:18:00,346 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:18:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:19:00,318 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:19:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:20:01,129 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:20:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:21:01,014 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:21:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:21:50,389 - SAPIntegration - INFO - Starting document sync
+2025-09-15 03:21:52,558 - SAPIntegration - INFO - Sync completed: Successfully sent 6 documents
+2025-09-15 03:22:01,570 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:22:01] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:23:00,362 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:23:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:24:00,380 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:24:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:25:00,371 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:25:00] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:26:02,284 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:26:02] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:26:16,484 - werkzeug - INFO - 127.0.0.1 - - [15/Sep/2025 03:26:16] "GET /api/status HTTP/1.1" 200 -
+2025-09-15 03:26:52,559 - SAPIntegration - INFO - Starting document sync
+2025-09-15 03:26:54,987 - SAPIntegration - INFO - Sync completed: Successfully sent 6 documents

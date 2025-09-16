@@ -1,0 +1,309 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarService/SAPQuePagarService.csproj": {}
+  },
+  "projects": {
+    "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarDataAccess/SAPQuePagarDataAccess.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarDataAccess/SAPQuePagarDataAccess.csproj",
+        "projectName": "SAPQuePagarDataAccess",
+        "projectPath": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarDataAccess/SAPQuePagarDataAccess.csproj",
+        "packagesPath": "/Users/macos/.nuget/packages/",
+        "outputPath": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarDataAccess/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/macos/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarModels/SAPQuePagarModels.csproj": {
+                "projectPath": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarModels/SAPQuePagarModels.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Microsoft.Extensions.Configuration": {
+              "target": "Package",
+              "version": "[6.0.1, )"
+            },
+            "Microsoft.Extensions.Configuration.Json": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Microsoft.Extensions.Logging": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Microsoft.Extensions.Logging.Console": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "SAPbobsCOM": {
+              "target": "Package",
+              "version": "[10.0.0, )"
+            },
+            "System.Data.SqlClient": {
+              "target": "Package",
+              "version": "[4.8.5, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.413/RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarModels/SAPQuePagarModels.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarModels/SAPQuePagarModels.csproj",
+        "projectName": "SAPQuePagarModels",
+        "projectPath": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarModels/SAPQuePagarModels.csproj",
+        "packagesPath": "/Users/macos/.nuget/packages/",
+        "outputPath": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarModels/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/macos/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.3, )"
+            },
+            "System.ComponentModel.Annotations": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.413/RuntimeIdentifierGraph.json"
+        }
+      }
+    },
+    "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarService/SAPQuePagarService.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarService/SAPQuePagarService.csproj",
+        "projectName": "SAPQuePagarService",
+        "projectPath": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarService/SAPQuePagarService.csproj",
+        "packagesPath": "/Users/macos/.nuget/packages/",
+        "outputPath": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarService/obj/",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "/Users/macos/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net6.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net6.0": {
+            "targetAlias": "net6.0",
+            "projectReferences": {
+              "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarDataAccess/SAPQuePagarDataAccess.csproj": {
+                "projectPath": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarDataAccess/SAPQuePagarDataAccess.csproj"
+              },
+              "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarModels/SAPQuePagarModels.csproj": {
+                "projectPath": "/Users/macos/Desktop/SAP Business One Simple Program Development/SAPQuePagarModels/SAPQuePagarModels.csproj"
+              }
+            }
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        }
+      },
+      "frameworks": {
+        "net6.0": {
+          "targetAlias": "net6.0",
+          "dependencies": {
+            "Microsoft.Extensions.Configuration": {
+              "target": "Package",
+              "version": "[6.0.1, )"
+            },
+            "Microsoft.Extensions.Configuration.Json": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Microsoft.Extensions.Hosting": {
+              "target": "Package",
+              "version": "[6.0.1, )"
+            },
+            "Microsoft.Extensions.Hosting.WindowsServices": {
+              "target": "Package",
+              "version": "[6.0.1, )"
+            },
+            "Microsoft.Extensions.Logging": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Microsoft.Extensions.Logging.Console": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Microsoft.Extensions.Logging.EventLog": {
+              "target": "Package",
+              "version": "[6.0.0, )"
+            },
+            "Microsoft.IdentityModel.Tokens": {
+              "target": "Package",
+              "version": "[6.15.1, )"
+            },
+            "Newtonsoft.Json": {
+              "target": "Package",
+              "version": "[13.0.3, )"
+            },
+            "System.IdentityModel.Tokens.Jwt": {
+              "target": "Package",
+              "version": "[6.15.1, )"
+            },
+            "System.Net.Http": {
+              "target": "Package",
+              "version": "[4.3.4, )"
+            }
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "downloadDependencies": [
+            {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Host.osx-x64",
+              "version": "[6.0.36, 6.0.36]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[6.0.36, 6.0.36]"
+            }
+          ],
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.413/RuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

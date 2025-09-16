@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP Business One Integration - quePagar.com</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary: #0d6efd;
+            --secondary: #6c757d;
+            --success: #198754;
+            --info: #0dcaf0;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Global Styles */
+        body {
+            background: linear-gradient(135deg, #f5f7fb 0%, #c3cfe2 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--gradient) !important;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        /* Cards */
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 25px;
+            border: none;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-bottom: 2px solid rgba(13, 110, 253, 0.1);
+            font-weight: 600;
+            padding: 20px;
+            border-radius: 15px 15px 0 0 !important;
+            color: var(--dark);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            background: var(--gradient);
+            border: none;
+            border-radius: 25px;
+            padding: 10px 25px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(13, 110, 253, 0.3);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--gradient);
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        /* Status Badges and Indicators */
+        .status-badge {
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sync-status {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sync-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+
+        .sync-active {
+            background: linear-gradient(135deg, var(--success) 0%, #20c997 100%);
+            animation: pulse 2s infinite;
+        }
+
+        .sync-inactive {
+            background: var(--secondary);
+        }
+
+        .sync-error {
+            background: linear-gradient(135deg, var(--danger) 0%, #e74c3c 100%);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+            100% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Statistics Cards */
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(13, 110, 253, 0.05) 100%);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        /* Tables */
+        .table {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table th {
+            font-weight: 600;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--light) 0%, rgba(13, 110, 253, 0.1) 100%);
+        }
+
+        .table-hover tbody tr:hover {
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+        }
+
+        /* Form Elements */
+        .api-key {
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, var(--light) 0%, rgba(13, 110, 253, 0.1) 100%);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 2px solid rgba(13, 110, 253, 0.2);
+            font-weight: 600;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            border: 2px solid rgba(13, 110, 253, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+        }
+
+        /* Log Entries */
+        .log-entry {
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 10px 10px 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(13, 110, 253, 0.02) 100%);
+            transition: all 0.3s ease;
+        }
+
+        .log-entry:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .log-error {
+            border-left-color: var(--danger);
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(220, 53, 69, 0.02) 100%);
+        }
+
+        .log-success {
+            border-left-color: var(--success);
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(25, 135, 84, 0.02) 100%);
+        }
+
+        /* Lists and Scrollbars */
+        .supplier-list {
+            max-height: 400px;
+            overflow-y: auto;
+            border-radius: 10px;
+        }
+
+        .supplier-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .supplier-list::-webkit-scrollbar-track {
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .supplier-list::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+
+        .list-group-item {
+            border-radius: 10px;
+            margin-bottom: 5px;
+            border: 2px solid rgba(13, 110, 253, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .list-group-item:hover {
+            transform: translateX(5px);
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Tabs */
+        .tab-pane {
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 0 0 15px 15px;
+        }
+
+        .nav-tabs {
+            border-bottom: none;
+        }
+
+        .nav-tabs .nav-link {
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--secondary);
+            font-weight: 600;
+            padding: 15px 25px;
+            border-radius: 15px 15px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-tabs .nav-link:hover {
+            border-bottom: 3px solid rgba(13, 110, 253, 0.3);
+            background: rgba(13, 110, 253, 0.05);
+        }
+
+        .nav-tabs .nav-link.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.95);
+            font-weight: 700;
+        }
+
+        /* Toast Notifications */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+        }
+
+        .toast {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 15px;
+            border: none;
+        }
+
+        /* Modals */
+        .modal-content {
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-header {
+            border-bottom: 2px solid rgba(13, 110, 253, 0.1);
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Connection Status */
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .connection-connected {
+            background: linear-gradient(135deg, rgba(25, 135, 84, 0.1) 0%, rgba(32, 201, 151, 0.1) 100%);
+            border: 2px solid rgba(25, 135, 84, 0.2);
+        }
+
+        .connection-disconnected {
+            background: linear-gradient(135deg, rgba(220, 53, 69, 0.1) 0%, rgba(231, 76, 60, 0.1) 100%);
+            border: 2px solid rgba(220, 53, 69, 0.2);
+        }
+
+        /* Feature Highlights */
+        .feature-highlight {
+            background: linear-gradient(135deg, rgba(13, 110, 253, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            border: 2px solid rgba(13, 110, 253, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+
+        /* Alerts */
+        .alert {
+            border-radius: 15px;
+            border: none;
+        }
+
+        /* Badges */
+        .badge {
+            border-radius: 15px;
+            padding: 8px 15px;
+            font-weight: 600;
+        }
+
+        /* Spinner */
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-sync-alt me-2"></i>
+                SAP Business One Integration
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="https://quepagar.com" target="_blank">
+                            <i class="fas fa-external-link-alt me-1"></i> quePagar.com
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <span class="nav-link">
+                            <i class="fas fa-server me-1"></i>
+                            <span id="platformInfo">Loading...</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Connection Status Alert -->
+        <div class="connection-status connection-connected" id="connectionStatus" style="display: none;">
+            <i class="fas fa-check-circle fa-2x text-success"></i>
+            <div>
+                <h5 class="mb-1">System Connected</h5>
+                <p class="mb-0">Successfully connected to SAP Business One and quePagar.com API</p>
+            </div>
+        </div>
+
+        <!-- System Status Dashboard -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-tachometer-alt me-2"></i>
+                            <span>System Status Dashboard</span>
+                        </div>
+                        <div class="sync-status">
+                            <span class="sync-indicator sync-active" id="statusIndicator"></span>
+                            <span id="statusText">Initializing...</span>
+                            <button class="btn btn-sm btn-outline-primary ms-2" onclick="loadSystemStatus()">
+                                <i class="fas fa-sync-alt"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="row" id="statusCards">
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="suppliersCount">0</div>
+                                    <div class="stat-label">Affiliated Suppliers</div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="syncInterval">5</div>
+                                    <div class="stat-label">Sync Interval (min)</div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="sapStatus">No</div>
+                                    <div class="stat-label">SAP Connected</div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-6 mb-3">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="lastSync">Never</div>
+                                    <div class="stat-label">Last Sync</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Supplier Management -->
+            <div class="col-xl-6 col-lg-12">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-users me-2"></i>
+                            <span>Supplier Management</span>
+                        </div>
+                        <div>
+                            <button class="btn btn-sm btn-outline-primary me-2" data-bs-toggle="modal" data-bs-target="#addSupplierModal">
+                                <i class="fas fa-plus me-1"></i> Add
+                            </button>
+                            <button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#importModal">
+                                <i class="fas fa-file-import me-1"></i> Import
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="supplier-list" id="suppliersList">
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading suppliers...</span>
+                                </div>
+                                <p class="mt-3">Loading suppliers...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sync Settings -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <i class="fas fa-cogs me-2"></i>
+                        <span>Sync Configuration</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="syncIntervalInput" class="form-label">Automatic Sync Interval (minutes)</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control" id="syncIntervalInput" min="1" max="1440" value="5">
+                                <button class="btn btn-primary" type="button" id="updateIntervalBtn">
+                                    <i class="fas fa-save me-1"></i> Update
+                                </button>
+                            </div>
+                            <div class="form-text">
+                                <i class="fas fa-info-circle me-1"></i>
+                                How often the system automatically syncs documents with quePagar.com (1-1440 minutes)
+                            </div>
+                        </div>
+                        <div class="d-grid">
+                            <button class="btn btn-outline-primary" id="manualSyncBtn">
+                                <i class="fas fa-sync me-2"></i> Trigger Manual Sync Now
+                            </button>
+                        </div>
+                        
+                        <div class="feature-highlight mt-3">
+                            <h6><i class="fas fa-magic me-2"></i>Auto-Sync Features</h6>
+                            <ul class="mb-0">
+                                <li>Automatic invoice detection from SAP</li>
+                                <li>Real-time document synchronization</li>
+                                <li>Error handling and retry logic</li>
+                                <li>Comprehensive logging and monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- API Information & Activity -->
+            <div class="col-xl-6 col-lg-12">
+                <!-- API Information -->
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-code me-2"></i>
+                        <span>API Information</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label class="form-label">API Key</label>
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="apiKeyValue" value="ABC" readonly>
+                                <button class="btn btn-outline-secondary" type="button" id="toggleApiKey">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="form-text">
+                                Include as <code class="api-key">X-API-Key</code> header or <code class="api-key">apikey</code> parameter
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Available Endpoints</label>
+                            <div class="list-group">
+                                <div class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1"><span class="badge bg-success">GET</span> /api/token</h6>
+                                        <small class="text-muted">Auth</small>
+                                    </div>
+                                    <p class="mb-1">Get authentication token for API requests</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1"><span class="badge bg-primary">POST</span> /api/queryDocuments</h6>
+                                        <small class="text-muted">Documents</small>
+                                    </div>
+                                    <p class="mb-1">Query specific documents by their IDs</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1"><span class="badge bg-info">CRUD</span> /api/suppliers</h6>
+                                        <small class="text-muted">Management</small>
+                                    </div>
+                                    <p class="mb-1">Complete supplier management (GET/POST/DELETE)</p>
+                                </div>
+                                <div class="list-group-item">
+                                    <div class="d-flex w-100 justify-content-between">
+                                        <h6 class="mb-1"><span class="badge bg-warning">POST</span> /api/manual-sync</h6>
+                                        <small class="text-muted">Sync</small>
+                                    </div>
+                                    <p class="mb-1">Trigger immediate document synchronization</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sync Activity History -->
+                <div class="card mt-4">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <div>
+                            <i class="fas fa-history me-2"></i>
+                            <span>Recent Sync Activity</span>
+                        </div>
+                        <button class="btn btn-sm btn-outline-primary" onclick="loadSystemStatus()">
+                            <i class="fas fa-refresh"></i>
+                        </button>
+                    </div>
+                    <div class="card-body">
+                        <div id="syncHistory">
+                            <div class="text-center py-4">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Loading history...</span>
+                                </div>
+                                <p class="mt-3">Loading sync history...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Instructions -->
+        <div class="row mt-4">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <i class="fas fa-graduation-cap me-2"></i>
+                        <span>Demo Instructions & Testing Guide</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6><i class="fas fa-play me-2 text-success"></i>Quick Start</h6>
+                                <ol>
+                                    <li>Add sample suppliers using the "Add" button</li>
+                                    <li>Import suppliers from Excel file</li>
+                                    <li>Trigger manual sync to test API connection</li>
+                                    <li>Monitor sync activity in real-time</li>
+                                </ol>
+                            </div>
+                            <div class="col-md-4">
+                                <h6><i class="fas fa-flask me-2 text-info"></i>Testing Features</h6>
+                                <ul>
+                                    <li>Mock SAP data generation</li>
+                                    <li>API endpoint testing</li>
+                                    <li>Real-time status monitoring</li>
+                                    <li>Error simulation and handling</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-4">
+                                <h6><i class="fas fa-rocket me-2 text-warning"></i>Production Ready</h6>
+                                <ul>
+                                    <li>Real SAP Business One integration</li>
+                                    <li>Automatic document detection</li>
+                                    <li>Robust error handling</li>
+                                    <li>Comprehensive logging</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Supplier Modal -->
+    <div class="modal fade" id="addSupplierModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-plus-circle me-2"></i>
+                        Add New Supplier
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="addSupplierForm">
+                        <div class="mb-3">
+                            <label for="supplierCode" class="form-label">
+                                <i class="fas fa-barcode me-1"></i>Supplier Code *
+                            </label>
+                            <input type="text" class="form-control" id="supplierCode" placeholder="e.g., SUP001" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="supplierName" class="form-label">
+                                <i class="fas fa-building me-1"></i>Supplier Name *
+                            </label>
+                            <input type="text" class="form-control" id="supplierName" placeholder="e.g., Acme Corporation" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="taxId" class="form-label">
+                                <i class="fas fa-id-card me-1"></i>Tax ID *
+                            </label>
+                            <input type="text" class="form-control" id="taxId" placeholder="e.g., 12345678901" required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="submitSupplierBtn">
+                        <i class="fas fa-save me-1"></i>Add Supplier
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import Suppliers Modal -->
+    <div class="modal fade" id="importModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fas fa-file-import me-2"></i>
+                        Import Suppliers from Excel
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Download the <a href="#" id="downloadSample" class="alert-link">sample template</a> for reference.
+                        <br><strong>Required columns:</strong> supplier_code, supplier_name, tax_id
+                    </div>
+                    <form id="importForm" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="excelFile" class="form-label">
+                                <i class="fas fa-file-excel me-1"></i>Excel File
+                            </label>
+                            <input class="form-control" type="file" id="excelFile" accept=".xlsx,.xls" required>
+                            <div class="form-text">Supported formats: .xlsx, .xls</div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="importSubmitBtn">
+                        <i class="fas fa-upload me-1"></i>Import Suppliers
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+      <script>
+        // Application Configuration
+        const APP_CONFIG = {
+            API_KEY: "ABC",
+            ENDPOINTS: {
+                STATUS: '/api/status',
+                SUPPLIERS: '/api/suppliers',
+                IMPORT_SUPPLIERS: '/api/importSuppliers',
+                SYNC_INTERVAL: '/api/settings/sync-interval',
+                MANUAL_SYNC: '/api/manual-sync',
+                SAMPLE_FILE: '/api/sampleFile'
+            }
+        };
+
+        // Application State
+        let suppliers = [];
+        let syncHistory = [];
+        let systemStatus = {};
+
+        // Toast Notification System
+        const ToastManager = {
+            show: function(message, type = 'info') {
+                const toastContainer = document.getElementById('toastContainer');
+                const toastId = 'toast-' + Date.now();
+                
+                const iconMap = {
+                    'success': 'fas fa-check-circle',
+                    'danger': 'fas fa-exclamation-triangle',
+                    'warning': 'fas fa-exclamation-circle',
+                    'info': 'fas fa-info-circle'
+                };
+                
+                const toastEl = document.createElement('div');
+                toastEl.className = `toast align-items-center text-bg-${type} border-0`;
+                toastEl.setAttribute('role', 'alert');
+                toastEl.setAttribute('aria-live', 'assertive');
+                toastEl.setAttribute('aria-atomic', 'true');
+                toastEl.id = toastId;
+                
+                toastEl.innerHTML = `
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            <i class="${iconMap[type] || 'fas fa-info-circle'} me-2"></i>
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                `;
+                
+                toastContainer.appendChild(toastEl);
+                const toast = new bootstrap.Toast(toastEl, { delay: 5000 });
+                toast.show();
+                
+                toastEl.addEventListener('hidden.bs.toast', () => {
+                    toastEl.remove();
+                });
+            }
+        };
+
+        // Utility Functions
+        const DateUtils = {
+            formatDate: function(dateString) {
+                if (!dateString || dateString === 'Never') return 'Never';
+                try {
+                    const date = new Date(dateString);
+                    return date.toLocaleString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                } catch (e) {
+                    return dateString;
+                }
+            },
+
+            formatTimeAgo: function(dateString) {
+                if (!dateString || dateString === 'Never') return 'Never';
+                try {
+                    const date = new Date(dateString);
+                    const now = new Date();
+                    const diffMs = now - date;
+                    const diffMins = Math.floor(diffMs / 60000);
+                    const diffHours = Math.floor(diffMins / 60);
+                    const diffDays = Math.floor(diffHours / 24);
+                    
+                    if (diffMins < 1) return 'Just now';
+                    if (diffMins < 60) return `${diffMins}m ago`;
+                    if (diffHours < 24) return `${diffHours}h ago`;
+                    return `${diffDays}d ago`;
+                } catch (e) {
+                    return dateString;
+                }
+            }
+        };
+
+        // API Manager
+        const APIManager = {
+            request: async function(url, options = {}) {
+                const defaultOptions = {
+                    headers: {
+                        'X-API-Key': APP_CONFIG.API_KEY,
+                        'Content-Type': 'application/json'
+                    }
+                };
+                
+                const mergedOptions = { ...defaultOptions, ...options };
+                
+                try {
+                    const response = await fetch(url, mergedOptions);
+                    const data = await response.json();
+                    
+                    if (!response.ok) {
+                        throw new Error(data.error || `HTTP error ${response.status}`);
+                    }
+                    
+                    return data;
+                } catch (error) {
+                    console.error('API request failed:', error);
+                    ToastManager.show(`API Error: ${error.message}`, 'danger');
+                    throw error;
+                }
+            }
+        };
+
+        // System Status Manager
+        const SystemStatusManager = {
+            load: async function() {
+                try {
+                    const data = await APIManager.request(APP_CONFIG.ENDPOINTS.STATUS);
+                    systemStatus = data;
+                    
+                    this.updateUI(data);
+                    syncHistory = data.recent_syncs || [];
+                    UIManager.renderSyncHistory();
+                    
+                } catch (error) {
+                    this.handleError();
+                }
+            },
+
+            updateUI: function(data) {
+                document.getElementById('suppliersCount').textContent = data.suppliers_count || 0;
+                document.getElementById('syncInterval').textContent = data.sync_interval || 5;
+                document.getElementById('sapStatus').textContent = data.sap_connected ? 'Yes' : 'Mock';
+                document.getElementById('lastSync').textContent = DateUtils.formatTimeAgo(data.last_successful_sync);
+                document.getElementById('syncIntervalInput').value = data.sync_interval || 5;
+                
+                const platformInfo = document.getElementById('platformInfo');
+                platformInfo.textContent = `${data.platform} | ${data.sap_available ? 'SAP Ready' : 'Mock Mode'}`;
+                
+                this.updateStatusIndicator(data);
+            },
+
+            updateStatusIndicator: function(data) {
+                const indicator = document.getElementById('statusIndicator');
+                const statusText = document.getElementById('statusText');
+                const connectionStatus = document.getElementById('connectionStatus');
+                
+                if (data.status === 'active') {
+                    indicator.className = 'sync-indicator sync-active';
+                    statusText.textContent = data.sap_connected ? 'SAP Connected' : 'Mock Mode Active';
+                    connectionStatus.className = 'connection-status connection-connected';
+                    connectionStatus.style.display = 'flex';
+                    connectionStatus.innerHTML = `
+                        <i class="fas fa-check-circle fa-2x text-success"></i>
+                        <div>
+                            <h5 class="mb-1">System Connected</h5>
+                            <p class="mb-0">${data.sap_connected ? 'Connected to SAP Business One and quePagar.com API' : 'Running in mock mode with sample data'}</p>
+                        </div>
+                    `;
+                } else {
+                    this.showErrorState();
+                }
+            },
+
+            showErrorState: function() {
+                const indicator = document.getElementById('statusIndicator');
+                const statusText = document.getElementById('statusText');
+                const connectionStatus = document.getElementById('connectionStatus');
+                
+                indicator.className = 'sync-indicator sync-error';
+                statusText.textContent = 'System Error';
+                connectionStatus.className = 'connection-status connection-disconnected';
+                connectionStatus.style.display = 'flex';
+                connectionStatus.innerHTML = `
+                    <i class="fas fa-exclamation-triangle fa-2x text-danger"></i>
+                    <div>
+                        <h5 class="mb-1">Connection Issues</h5>
+                        <p class="mb-0">Unable to connect to required services</p>
+                    </div>
+                `;
+            },
+
+            handleError: function() {
+                document.getElementById('statusIndicator').className = 'sync-indicator sync-error';
+                document.getElementById('statusText').textContent = 'Connection Error';
+                
+                const connectionStatus = document.getElementById('connectionStatus');
+                connectionStatus.className = 'connection-status connection-disconnected';
+                connectionStatus.style.display = 'flex';
+                connectionStatus.innerHTML = `
+                    <i class="fas fa-times-circle fa-2x text-danger"></i>
+                    <div>
+                        <h5 class="mb-1">System Offline</h5>
+                        <p class="mb-0">Unable to connect to the backend service</p>
+                    </div>
+                `;
+            }
+        };
+
+        // Supplier Manager
+        const SupplierManager = {
+            load: async function() {
+                try {
+                    const data = await APIManager.request(APP_CONFIG.ENDPOINTS.SUPPLIERS);
+                    suppliers = data.suppliers || [];
+                    UIManager.renderSuppliers();
+                } catch (error) {
+                    this.handleLoadError(error);
+                }
+            },
+
+            add: async function(supplierCode, supplierName, taxId) {
+                try {
+                    await APIManager.request(APP_CONFIG.ENDPOINTS.SUPPLIERS, {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            supplier_code: supplierCode,
+                            supplier_name: supplierName,
+                            tax_id: taxId
+                        })
+                    });
+                    
+                    ToastManager.show(`Supplier "${supplierName}" added successfully!`, 'success');
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('addSupplierModal'));
+                    modal.hide();
+                    document.getElementById('addSupplierForm').reset();
+                    
+                    await Promise.all([this.load(), SystemStatusManager.load()]);
+                    
+                } catch (error) {
+                    console.error('Error adding supplier:', error);
+                }
+            },
+
+            delete: async function(supplierCode) {
+                const supplier = suppliers.find(s => s.supplier_code === supplierCode);
+                const supplierName = supplier ? supplier.supplier_name : supplierCode;
+                
+                if (!confirm(`Are you sure you want to delete supplier "${supplierName}"?\n\nThis action cannot be undone.`)) {
+                    return;
+                }
+                
+                try {
+                    await APIManager.request(APP_CONFIG.ENDPOINTS.SUPPLIERS, {
+                        method: 'DELETE',
+                        body: JSON.stringify({
+                            supplier_code: supplierCode
+                        })
+                    });
+                    
+                    ToastManager.show(`Supplier "${supplierName}" deleted successfully`, 'success');
+                    await Promise.all([this.load(), SystemStatusManager.load()]);
+                    
+                } catch (error) {
+                    console.error('Error deleting supplier:', error);
+                }
+            },
+
+            import: async function(file) {
+                const formData = new FormData();
+                formData.append('file', file);
+                
+                try {
+                    const response = await fetch(APP_CONFIG.ENDPOINTS.IMPORT_SUPPLIERS, {
+                        method: 'POST',
+                        headers: {
+                            'X-API-Key': APP_CONFIG.API_KEY
+                        },
+                        body: formData
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (!response.ok) {
+                        throw new Error(data.error || `HTTP error ${response.status}`);
+                    }
+                    
+                    ToastManager.show(`Import successful: ${data.message}`, 'success');
+                    const modal = bootstrap.Modal.getInstance(document.getElementById('importModal'));
+                    modal.hide();
+                    document.getElementById('importForm').reset();
+                    
+                    await Promise.all([this.load(), SystemStatusManager.load()]);
+                    
+                } catch (error) {
+                    ToastManager.show(`Import failed: ${error.message}`, 'danger');
+                }
+            },
+
+            handleLoadError: function(error) {
+                document.getElementById('suppliersList').innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Failed to load suppliers:</strong> ${error.message}
+                        <br><button class="btn btn-sm btn-outline-danger mt-2" onclick="SupplierManager.load()">Retry</button>
+                    </div>
+                `;
+            }
+        };
+
+        // Sync Manager
+        const SyncManager = {
+            updateInterval: async function(interval) {
+                try {
+                    const data = await APIManager.request(APP_CONFIG.ENDPOINTS.SYNC_INTERVAL, {
+                        method: 'POST',
+                        body: JSON.stringify({
+                            interval: parseInt(interval)
+                        })
+                    });
+                    
+                    ToastManager.show(data.message, 'success');
+                    await SystemStatusManager.load();
+                    
+                } catch (error) {
+                    console.error('Error updating sync interval:', error);
+                }
+            },
+
+            triggerManual: async function() {
+                const button = document.getElementById('manualSyncBtn');
+                const originalText = button.innerHTML;
+                
+                button.disabled = true;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Syncing...';
+                
+                try {
+                    const data = await APIManager.request(APP_CONFIG.ENDPOINTS.MANUAL_SYNC, {
+                        method: 'POST'
+                    });
+                    
+                    ToastManager.show('Manual sync initiated successfully!', 'info');
+                    
+                    setTimeout(async () => {
+                        await SystemStatusManager.load();
+                        button.disabled = false;
+                        button.innerHTML = originalText;
+                    }, 3000);
+                    
+                } catch (error) {
+                    button.disabled = false;
+                    button.innerHTML = originalText;
+                    console.error('Error triggering manual sync:', error);
+                }
+            }
+        };
+
+        // UI Manager
+        const UIManager = {
+            renderSuppliers: function() {
+                const container = document.getElementById('suppliersList');
+                
+                if (suppliers.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-5 text-muted">
+                            <i class="fas fa-users fa-3x mb-3" style="opacity: 0.3;"></i>
+                            <h5>No Suppliers Added Yet</h5>
+                            <p>Add suppliers manually or import from Excel to get started</p>
+                            <button class="btn btn-primary mt-2" data-bs-toggle="modal" data-bs-target="#addSupplierModal">
+                                <i class="fas fa-plus me-1"></i>Add Your First Supplier
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = `
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th><i class="fas fa-barcode me-1"></i>Code</th>
+                                    <th><i class="fas fa-building me-1"></i>Name</th>
+                                    <th><i class="fas fa-id-card me-1"></i>Tax ID</th>
+                                    <th width="80"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${suppliers.map(supplier => `
+                                    <tr>
+                                        <td><code>${supplier.supplier_code}</code></td>
+                                        <td><strong>${supplier.supplier_name}</strong></td>
+                                        <td>${supplier.tax_id}</td>
+                                        <td class="text-end">
+                                            <button class="btn btn-sm btn-outline-danger delete-supplier" 
+                                                    data-code="${supplier.supplier_code}"
+                                                    title="Delete supplier">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="mt-3 text-center">
+                        <small class="text-muted">
+                            <i class="fas fa-info-circle me-1"></i>
+                            Total: ${suppliers.length} supplier${suppliers.length !== 1 ? 's' : ''} configured
+                        </small>
+                    </div>
+                `;
+                
+                this.attachSupplierEventListeners();
+            },
+
+            renderSyncHistory: function() {
+                const container = document.getElementById('syncHistory');
+                
+                if (syncHistory.length === 0) {
+                    container.innerHTML = `
+                        <div class="text-center py-5 text-muted">
+                            <i class="fas fa-history fa-3x mb-3" style="opacity: 0.3;"></i>
+                            <h5>No Sync Activity Yet</h5>
+                            <p>Trigger a manual sync to see activity here</p>
+                            <button class="btn btn-outline-primary mt-2" onclick="SyncManager.triggerManual()">
+                                <i class="fas fa-sync me-1"></i>Start First Sync
+                            </button>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = `
+                    <div style="max-height: 400px; overflow-y: auto;">
+                        ${syncHistory.map(entry => `
+                            <div class="log-entry ${entry.success ? 'log-success' : 'log-error'}">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <strong><i class="fas fa-clock me-1"></i>${DateUtils.formatDate(entry.sync_time)}</strong>
+                                        <div class="mt-1">
+                                            <i class="fas fa-file-alt me-1"></i>
+                                            ${entry.documents_sent} document${entry.documents_sent !== 1 ? 's' : ''} processed
+                                        </div>
+                                        ${!entry.success && entry.error_message ? `
+                                            <div class="text-danger small mt-2">
+                                                <i class="fas fa-exclamation-triangle me-1"></i>
+                                                ${entry.error_message}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                    <span class="badge ${entry.success ? 'bg-success' : 'bg-danger'}">
+                                        <i class="fas ${entry.success ? 'fa-check' : 'fa-times'} me-1"></i>
+                                        ${entry.success ? 'Success' : 'Failed'}
+                                    </span>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            },
+
+            attachSupplierEventListeners: function() {
+                document.querySelectorAll('.delete-supplier').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const supplierCode = this.getAttribute('data-code');
+                        SupplierManager.delete(supplierCode);
+                    });
+                });
+            }
+        };
+
+        // Event Handlers
+        const EventHandlers = {
+            init: function() {
+                this.attachFormHandlers();
+                this.attachButtonHandlers();
+                this.attachUIHandlers();
+            },
+
+            attachFormHandlers: function() {
+                document.getElementById('submitSupplierBtn').addEventListener('click', function() {
+                    const code = document.getElementById('supplierCode').value.trim();
+                    const name = document.getElementById('supplierName').value.trim();
+                    const taxId = document.getElementById('taxId').value.trim();
+                    
+                    if (!code || !name || !taxId) {
+                        ToastManager.show('Please fill all required fields', 'warning');
+                        return;
+                    }
+                    
+                    if (code.length < 3) {
+                        ToastManager.show('Supplier code must be at least 3 characters long', 'warning');
+                        return;
+                    }
+                    
+                    if (taxId.length < 8) {
+                        ToastManager.show('Tax ID must be at least 8 characters long', 'warning');
+                        return;
+                    }
+                    
+                    SupplierManager.add(code, name, taxId);
+                });
+
+                document.getElementById('importSubmitBtn').addEventListener('click', function() {
+                    const fileInput = document.getElementById('excelFile');
+                    if (!fileInput.files.length) {
+                        ToastManager.show('Please select an Excel file to import', 'warning');
+                        return;
+                    }
+                    
+                    const file = fileInput.files[0];
+                    const maxSize = 10 * 1024 * 1024; // 10MB
+                    
+                    if (file.size > maxSize) {
+                        ToastManager.show('File size must be less than 10MB', 'warning');
+                        return;
+                    }
+                    
+                    SupplierManager.import(file);
+                });
+            },
+
+            attachButtonHandlers: function() {
+                document.getElementById('updateIntervalBtn').addEventListener('click', function() {
+                    const interval = document.getElementById('syncIntervalInput').value;
+                    if (interval < 1 || interval > 1440) {
+                        ToastManager.show('Sync interval must be between 1 and 1440 minutes', 'warning');
+                        return;
+                    }
+                    
+                    SyncManager.updateInterval(interval);
+                });
+
+                document.getElementById('manualSyncBtn').addEventListener('click', function() {
+                    SyncManager.triggerManual();
+                });
+
+                document.getElementById('toggleApiKey').addEventListener('click', function() {
+                    const apiKeyInput = document.getElementById('apiKeyValue');
+                    if (apiKeyInput.type === 'password') {
+                        apiKeyInput.type = 'text';
+                        this.innerHTML = '<i class="fas fa-eye-slash"></i>';
+                    } else {
+                        apiKeyInput.type = 'password';
+                        this.innerHTML = '<i class="fas fa-eye"></i>';
+                    }
+                });
+            },
+
+            attachUIHandlers: function() {
+                document.getElementById('downloadSample').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const link = document.createElement('a');
+                    link.href = APP_CONFIG.ENDPOINTS.SAMPLE_FILE + '?apikey=' + APP_CONFIG.API_KEY;
+                    link.download = 'sample_suppliers.xlsx';
+                    link.click();
+                });
+            }
+        };
+
+        // Global Functions (for backward compatibility)
+        function showToast(message, type) {
+            ToastManager.show(message, type);
+        }
+
+        function loadSystemStatus() {
+            SystemStatusManager.load();
+        }
+
+        function loadSuppliers() {
+            SupplierManager.load();
+        }
+
+        function triggerManualSync() {
+            SyncManager.triggerManual();
+        }
+
+        // Application Initialization
+        document.addEventListener('DOMContentLoaded', async function() {
+            ToastManager.show('Initializing SAP Integration System...', 'info');
+            
+            EventHandlers.init();
+            
+            try {
+                await Promise.all([
+                    SystemStatusManager.load(), 
+                    SupplierManager.load()
+                ]);
+                ToastManager.show('System initialized successfully!', 'success');
+            } catch (error) {
+                ToastManager.show('Failed to initialize system completely', 'warning');
+            }
+            
+            // Auto-refresh status every 30 seconds
+            setInterval(SystemStatusManager.load, 30000);
+        });
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', function() {
+            ToastManager.show('Disconnecting from SAP Integration...', 'info');
+        });
+    </script>
+</body>
+</html>

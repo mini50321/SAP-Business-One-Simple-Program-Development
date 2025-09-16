@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAP Business One Invoice Viewer</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --sap-blue: #0d6efd;
+            --sap-dark-blue: #084298;
+            --sap-light-gray: #f8f9fa;
+            --sap-border: #dee2e6;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fb 0%, #e3e8f5 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .sap-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .sap-header {
+            background: linear-gradient(135deg, var(--sap-blue) 0%, var(--sap-dark-blue) 100%);
+            color: white;
+            padding: 20px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .sap-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+        }
+        
+        .invoice-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 0;
+        }
+        
+        .document-info {
+            background: var(--sap-light-gray);
+            padding: 20px 30px;
+            border-bottom: 1px solid var(--sap-border);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .info-label {
+            font-size: 0.85rem;
+            color: #6c757d;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+        
+        .badge-status {
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .items-table th {
+            background: var(--sap-light-gray);
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--sap-border);
+        }
+        
+        .items-table td {
+            padding: 15px;
+            border-bottom: 1px solid var(--sap-border);
+        }
+        
+        .items-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .totals-section {
+            background: var(--sap-light-gray);
+            padding: 20px 30px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        
+        .totals-inner {
+            width: 300px;
+        }
+        
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+        }
+        
+        .total-label {
+            font-weight: 500;
+        }
+        
+        .total-value {
+            font-weight: 600;
+        }
+        
+        .grand-total {
+            border-top: 2px solid var(--sap-border);
+            margin-top: 10px;
+            padding-top: 10px;
+            font-size: 1.2rem;
+            color: var(--sap-dark-blue);
+        }
+        
+        .comments-section {
+            padding: 20px 30px;
+            border-top: 1px solid var(--sap-border);
+        }
+        
+        .comments-label {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #6c757d;
+        }
+        
+        .comments-content {
+            background: var(--sap-light-gray);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--sap-blue);
+        }
+        
+        .action-buttons {
+            padding: 20px 30px;
+            background: var(--sap-light-gray);
+            display: flex;
+            gap: 15px;
+            justify-content: flex-end;
+            border-top: 1px solid var(--sap-border);
+        }
+        
+        .btn-sap {
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .document-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .totals-inner {
+                width: 100%;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .btn-sap {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sap-container">
+        <div class="sap-header">
+            <div class="sap-logo">
+                <i class="fas fa-file-invoice-dollar logo-icon"></i>
+                <h1 class="invoice-title">SAP Business One Invoice</h1>
+            </div>
+            <div class="document-number">
+                <div class="info-label">DOCUMENT NUMBER</div>
+                <div class="info-value">INV-2024-00127</div>
+            </div>
+        </div>
+        
+        <div class="document-info">
+            <div class="info-item">
+                <span class="info-label">CUSTOMER CODE</span>
+                <span class="info-value">C20001</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">CUSTOMER NAME</span>
+                <span class="info-value">Global Electronics Ltd.</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">DOCUMENT DATE</span>
+                <span class="info-value">January 15, 2024</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">DUE DATE</span>
+                <span class="info-value">February 14, 2024</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">DOCUMENT STATUS</span>
+                <span class="badge-status bg-success">Open</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">CURRENCY</span>
+                <span class="info-value">USD</span>
+            </div>
+        </div>
+        
+        <div class="p-4">
+            <table class="items-table">
+                <thead>
+                    <tr>
+                        <th width="120">ITEM CODE</th>
+                        <th>DESCRIPTION</th>
+                        <th width="120">QUANTITY</th>
+                        <th width="120">UNIT PRICE</th>
+                        <th width="120">TOTAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>IC-1002</td>
+                        <td>High-capacity solid state drives (500GB)</td>
+                        <td>100</td>
+                        <td>$85.00</td>
+                        <td>$8,500.00</td>
+                    </tr>
+                    <tr>
+                        <td>IC-2045</td>
+                        <td>DDR4 RAM modules 16GB</td>
+                        <td>200</td>
+                        <td>$20.00</td>
+                        <td>$4,000.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="totals-section">
+            <div class="totals-inner">
+                <div class="total-row">
+                    <span class="total-label">Subtotal:</span>
+                    <span class="total-value">$12,500.00</span>
+                </div>
+                <div class="total-row">
+                    <span class="total-label">Tax (15%):</span>
+                    <span class="total-value">$1,875.00</span>
+                </div>
+                <div class="total-row grand-total">
+                    <span class="total-label">TOTAL:</span>
+                    <span class="total-value">$14,375.00</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="comments-section">
+            <div class="comments-label">COMMENTS</div>
+            <div class="comments-content">
+                Quarterly components shipment - PO# 8452-ASM
+            </div>
+        </div>
+        
+        <div class="action-buttons">
+            <button class="btn btn-primary btn-sap">
+                <i class="fas fa-print"></i> Print Invoice
+            </button>
+            <button class="btn btn-success btn-sap">
+                <i class="fas fa-file-export"></i> Export to PDF
+            </button>
+            <button class="btn btn-outline-secondary btn-sap">
+                <i class="fas fa-times"></i> Close
+            </button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const printBtn = document.querySelector('.btn-primary');
+            const exportBtn = document.querySelector('.btn-success');
+            const closeBtn = document.querySelector('.btn-outline-secondary');
+            
+            printBtn.addEventListener('click', function() {
+                window.print();
+            });
+            
+            exportBtn.addEventListener('click', function() {
+                alert('Exporting to PDF...');
+            });
+            
+            closeBtn.addEventListener('click', function() {
+                alert('Closing invoice viewer...');
+            });
+        });
+    </script>
+</body>
+</html>
